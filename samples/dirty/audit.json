@@ -1,0 +1,2038 @@
+{
+  "as_of": "2026-12-01",
+  "freshness": 30,
+  "metrics": {
+    "Полнота": 95.5,
+    "Уникальность": 99.44444444444444,
+    "Валидность": 91.7037037037037,
+    "Согласованность": 90.66666666666667,
+    "Актуальность": 93.62962962962963,
+    "Точность": 87.77777777777777
+  },
+  "weights": {
+    "Полнота": 0.2,
+    "Уникальность": 0.15,
+    "Валидность": 0.15,
+    "Согласованность": 0.2,
+    "Актуальность": 0.15,
+    "Точность": 0.15
+  },
+  "score": 93.11666666666667,
+  "status": "БЛОКИРОВКА",
+  "rules": [
+    {
+      "id": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "title": "Заполнены ID, регион и email",
+      "critical": false,
+      "checked": 200,
+      "failed": 12,
+      "score": 94.0,
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "id": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "title": "Заполнены ключи, продукт, даты и премия",
+      "critical": false,
+      "checked": 300,
+      "failed": 9,
+      "score": 97.0,
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "id": "R03",
+      "dimension": "Уникальность",
+      "table": "clients",
+      "title": "Ключ клиента непуст и уникален",
+      "critical": false,
+      "checked": 200,
+      "failed": 2,
+      "score": 99.0,
+      "action": "Разобрать дубли и выбрать эталонную запись."
+    },
+    {
+      "id": "R04",
+      "dimension": "Уникальность",
+      "table": "policies",
+      "title": "Ключ договора непуст и уникален",
+      "critical": true,
+      "checked": 300,
+      "failed": 2,
+      "score": 99.33333333333333,
+      "action": "Устранить конфликт идентификаторов договоров."
+    },
+    {
+      "id": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "title": "Email соответствует учебному формату",
+      "critical": false,
+      "checked": 200,
+      "failed": 20,
+      "score": 90.0,
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "id": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "title": "Допустимы продукт, период и премия",
+      "critical": false,
+      "checked": 300,
+      "failed": 23,
+      "score": 92.33333333333333,
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "id": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "title": "Договор связан с одним клиентом",
+      "critical": true,
+      "checked": 300,
+      "failed": 16,
+      "score": 94.66666666666667,
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "id": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "title": "Убыток связан с договором и входит в период",
+      "critical": true,
+      "checked": 180,
+      "failed": 24,
+      "score": 86.66666666666667,
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "id": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "title": "Клиент обновлён в допустимый срок",
+      "critical": false,
+      "checked": 200,
+      "failed": 20,
+      "score": 90.0,
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "id": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "title": "Договор обновлён в допустимый срок",
+      "critical": false,
+      "checked": 300,
+      "failed": 14,
+      "score": 95.33333333333333,
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "id": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "title": "Выплата совпадает с однозначным эталоном",
+      "critical": true,
+      "checked": 180,
+      "failed": 22,
+      "score": 87.77777777777777,
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "id": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "title": "Допустимы статус, дата и сумма выплаты",
+      "critical": false,
+      "checked": 180,
+      "failed": 13,
+      "score": 92.77777777777777,
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "id": "R13",
+      "dimension": "Уникальность",
+      "table": "claims",
+      "title": "Ключ убытка непуст и уникален",
+      "critical": true,
+      "checked": 180,
+      "failed": 0,
+      "score": 100.0,
+      "action": "Устранить дубли страховых случаев."
+    },
+    {
+      "id": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "title": "Убыток обновлён в допустимый срок",
+      "critical": false,
+      "checked": 180,
+      "failed": 8,
+      "score": 95.55555555555556,
+      "action": "Проверить загрузку реестра убытков."
+    }
+  ],
+  "issues": [
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 1,
+      "key": "C0001",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 2,
+      "key": "C0002",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 3,
+      "key": "C0003",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 4,
+      "key": "C0004",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 5,
+      "key": "C0005",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 6,
+      "key": "C0006",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 7,
+      "key": "C0007",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 8,
+      "key": "C0008",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 9,
+      "key": "C0009",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 10,
+      "key": "C0010",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 11,
+      "key": "C0011",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R01",
+      "dimension": "Полнота",
+      "table": "clients",
+      "row": 12,
+      "key": "C0012",
+      "critical": false,
+      "description": "Заполнены ID, регион и email",
+      "action": "Запросить недостающие реквизиты в источнике."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 1,
+      "key": "P0001",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 2,
+      "key": "P0002",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 3,
+      "key": "P0003",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 4,
+      "key": "P0004",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 5,
+      "key": "P0005",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 6,
+      "key": "P0006",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 7,
+      "key": "P0007",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 8,
+      "key": "P0008",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R02",
+      "dimension": "Полнота",
+      "table": "policies",
+      "row": 9,
+      "key": "P0009",
+      "critical": false,
+      "description": "Заполнены ключи, продукт, даты и премия",
+      "action": "Восстановить обязательные поля по договору."
+    },
+    {
+      "rule": "R03",
+      "dimension": "Уникальность",
+      "table": "clients",
+      "row": 21,
+      "key": "C0022",
+      "critical": false,
+      "description": "Ключ клиента непуст и уникален",
+      "action": "Разобрать дубли и выбрать эталонную запись."
+    },
+    {
+      "rule": "R03",
+      "dimension": "Уникальность",
+      "table": "clients",
+      "row": 22,
+      "key": "C0022",
+      "critical": false,
+      "description": "Ключ клиента непуст и уникален",
+      "action": "Разобрать дубли и выбрать эталонную запись."
+    },
+    {
+      "rule": "R04",
+      "dimension": "Уникальность",
+      "table": "policies",
+      "row": 24,
+      "key": "P0025",
+      "critical": true,
+      "description": "Ключ договора непуст и уникален",
+      "action": "Устранить конфликт идентификаторов договоров."
+    },
+    {
+      "rule": "R04",
+      "dimension": "Уникальность",
+      "table": "policies",
+      "row": 25,
+      "key": "P0025",
+      "critical": true,
+      "description": "Ключ договора непуст и уникален",
+      "action": "Устранить конфликт идентификаторов договоров."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 1,
+      "key": "C0001",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 2,
+      "key": "C0002",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 3,
+      "key": "C0003",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 4,
+      "key": "C0004",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 5,
+      "key": "C0005",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 6,
+      "key": "C0006",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 7,
+      "key": "C0007",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 8,
+      "key": "C0008",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 9,
+      "key": "C0009",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 10,
+      "key": "C0010",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 11,
+      "key": "C0011",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 12,
+      "key": "C0012",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 13,
+      "key": "C0013",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 14,
+      "key": "C0014",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 15,
+      "key": "C0015",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 16,
+      "key": "C0016",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 17,
+      "key": "C0017",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 18,
+      "key": "C0018",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 19,
+      "key": "C0019",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R05",
+      "dimension": "Валидность",
+      "table": "clients",
+      "row": 20,
+      "key": "C0020",
+      "critical": false,
+      "description": "Email соответствует учебному формату",
+      "action": "Проверить формат адреса; не считать это проверкой доставки."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 1,
+      "key": "P0001",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 2,
+      "key": "P0002",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 3,
+      "key": "P0003",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 4,
+      "key": "P0004",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 5,
+      "key": "P0005",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 6,
+      "key": "P0006",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 7,
+      "key": "P0007",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 8,
+      "key": "P0008",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 9,
+      "key": "P0009",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 10,
+      "key": "P0010",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 11,
+      "key": "P0011",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 12,
+      "key": "P0012",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 13,
+      "key": "P0013",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 14,
+      "key": "P0014",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 15,
+      "key": "P0015",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 16,
+      "key": "P0016",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 17,
+      "key": "P0017",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 18,
+      "key": "P0018",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 19,
+      "key": "P0019",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 20,
+      "key": "P0020",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 21,
+      "key": "P0021",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 22,
+      "key": "P0022",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R06",
+      "dimension": "Валидность",
+      "table": "policies",
+      "row": 23,
+      "key": "P0023",
+      "critical": false,
+      "description": "Допустимы продукт, период и премия",
+      "action": "Сверить справочник, даты и положительную премию."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 21,
+      "key": "P0021",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 22,
+      "key": "P0022",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 26,
+      "key": "P0026",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 27,
+      "key": "P0027",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 28,
+      "key": "P0028",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 29,
+      "key": "P0029",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 30,
+      "key": "P0030",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 31,
+      "key": "P0031",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 32,
+      "key": "P0032",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 33,
+      "key": "P0033",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 34,
+      "key": "P0034",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 35,
+      "key": "P0035",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 36,
+      "key": "P0036",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 37,
+      "key": "P0037",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 221,
+      "key": "P0221",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R07",
+      "dimension": "Согласованность",
+      "table": "policies",
+      "row": 222,
+      "key": "P0222",
+      "critical": true,
+      "description": "Договор связан с одним клиентом",
+      "action": "Восстановить однозначную ссылку на клиента."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 1,
+      "key": "K0001",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 2,
+      "key": "K0002",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 3,
+      "key": "K0003",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 4,
+      "key": "K0004",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 5,
+      "key": "K0005",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 6,
+      "key": "K0006",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 7,
+      "key": "K0007",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 8,
+      "key": "K0008",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 9,
+      "key": "K0009",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 10,
+      "key": "K0010",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 11,
+      "key": "K0011",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 12,
+      "key": "K0012",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 13,
+      "key": "K0013",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 14,
+      "key": "K0014",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 15,
+      "key": "K0015",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 16,
+      "key": "K0016",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 17,
+      "key": "K0017",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 18,
+      "key": "K0018",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 19,
+      "key": "K0019",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 20,
+      "key": "K0020",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 21,
+      "key": "K0021",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 22,
+      "key": "K0022",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 24,
+      "key": "K0024",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R08",
+      "dimension": "Согласованность",
+      "table": "claims",
+      "row": 25,
+      "key": "K0025",
+      "critical": true,
+      "description": "Убыток связан с договором и входит в период",
+      "action": "Сверить договор и дату страхового события."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 23,
+      "key": "C0023",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 24,
+      "key": "C0024",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 25,
+      "key": "C0025",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 26,
+      "key": "C0026",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 27,
+      "key": "C0027",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 28,
+      "key": "C0028",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 29,
+      "key": "C0029",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 30,
+      "key": "C0030",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 31,
+      "key": "C0031",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 32,
+      "key": "C0032",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 33,
+      "key": "C0033",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 34,
+      "key": "C0034",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 35,
+      "key": "C0035",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 36,
+      "key": "C0036",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 37,
+      "key": "C0037",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 38,
+      "key": "C0038",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 39,
+      "key": "C0039",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 40,
+      "key": "C0040",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 41,
+      "key": "C0041",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R09",
+      "dimension": "Актуальность",
+      "table": "clients",
+      "row": 42,
+      "key": "C0042",
+      "critical": false,
+      "description": "Клиент обновлён в допустимый срок",
+      "action": "Обновить клиентскую запись из источника."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 38,
+      "key": "P0038",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 39,
+      "key": "P0039",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 40,
+      "key": "P0040",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 41,
+      "key": "P0041",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 42,
+      "key": "P0042",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 43,
+      "key": "P0043",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 44,
+      "key": "P0044",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 45,
+      "key": "P0045",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 46,
+      "key": "P0046",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 47,
+      "key": "P0047",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 48,
+      "key": "P0048",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 49,
+      "key": "P0049",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 50,
+      "key": "P0050",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R10",
+      "dimension": "Актуальность",
+      "table": "policies",
+      "row": 51,
+      "key": "P0051",
+      "critical": false,
+      "description": "Договор обновлён в допустимый срок",
+      "action": "Проверить задержку загрузки договоров."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 34,
+      "key": "K0034",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 35,
+      "key": "K0035",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 36,
+      "key": "K0036",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 37,
+      "key": "K0037",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 38,
+      "key": "K0038",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 39,
+      "key": "K0039",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 40,
+      "key": "K0040",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 41,
+      "key": "K0041",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 42,
+      "key": "K0042",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 43,
+      "key": "K0043",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 44,
+      "key": "K0044",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 45,
+      "key": "K0045",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 46,
+      "key": "K0046",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 47,
+      "key": "K0047",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 48,
+      "key": "K0048",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 49,
+      "key": "K0049",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 50,
+      "key": "K0050",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 51,
+      "key": "K0051",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 52,
+      "key": "K0052",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 53,
+      "key": "K0053",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 61,
+      "key": "K0061",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R11",
+      "dimension": "Точность",
+      "table": "claims",
+      "row": 63,
+      "key": "K0063",
+      "critical": true,
+      "description": "Выплата совпадает с однозначным эталоном",
+      "action": "Сверить сумму с независимым реестром; устранить пропуски и дубли эталона."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 26,
+      "key": "K0026",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 27,
+      "key": "K0027",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 28,
+      "key": "K0028",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 29,
+      "key": "K0029",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 30,
+      "key": "K0030",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 31,
+      "key": "K0031",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 32,
+      "key": "K0032",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 33,
+      "key": "K0033",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 49,
+      "key": "K0049",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 50,
+      "key": "K0050",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 51,
+      "key": "K0051",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 52,
+      "key": "K0052",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R12",
+      "dimension": "Валидность",
+      "table": "claims",
+      "row": 53,
+      "key": "K0053",
+      "critical": false,
+      "description": "Допустимы статус, дата и сумма выплаты",
+      "action": "Проверить сумму и статус; непроведённая выплата должна быть нулевой."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 54,
+      "key": "K0054",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 55,
+      "key": "K0055",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 56,
+      "key": "K0056",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 57,
+      "key": "K0057",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 58,
+      "key": "K0058",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 59,
+      "key": "K0059",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 60,
+      "key": "K0060",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    },
+    {
+      "rule": "R14",
+      "dimension": "Актуальность",
+      "table": "claims",
+      "row": 61,
+      "key": "K0061",
+      "critical": false,
+      "description": "Убыток обновлён в допустимый срок",
+      "action": "Проверить загрузку реестра убытков."
+    }
+  ],
+  "critical": 64,
+  "affected": 156,
+  "counts": {
+    "clients": 200,
+    "policies": 300,
+    "claims": 180,
+    "ledger": 180
+  }
+}
