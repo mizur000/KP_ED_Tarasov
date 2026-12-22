@@ -1,7 +1,12 @@
-test_local_fonts (test_api.ApiTests.test_local_fonts) ... 127.0.0.1 - - [22/Dec/2026 12:38:53] "GET / HTTP/1.1" 200 -
-ok
-test_workflow (test_api.ApiTests.test_workflow) ... 127.0.0.1 - - [22/Dec/2026 12:38:53] "GET / HTTP/1.1" 200 -
-ok
+test_catalog (test_api.ApiTests.test_catalog) ... ok
+test_damaged_copy (test_api.ApiTests.test_damaged_copy) ... ok
+test_denied (test_api.ApiTests.test_denied) ... ok
+test_ecology (test_api.ApiTests.test_ecology) ... ok
+test_local_fonts (test_api.ApiTests.test_local_fonts) ... ok
+test_restore (test_api.ApiTests.test_restore) ... ok
+test_role_boundaries (test_api.ApiTests.test_role_boundaries) ... ok
+test_snapshots (test_api.ApiTests.test_snapshots) ... ok
+test_workflow (test_api.ApiTests.test_workflow) ... ok
 test_critical_gate (test_engine.QualityTests.test_critical_gate) ... ok
 test_csv_column_error_location (test_engine.QualityTests.test_csv_column_error_location) ... ok
 test_csv_empty_value_with_bom (test_engine.QualityTests.test_csv_empty_value_with_bom) ... ok
@@ -18,8 +23,12 @@ test_money (test_engine.QualityTests.test_money) ... ok
 test_reference (test_engine.QualityTests.test_reference) ... ok
 test_schema (test_engine.QualityTests.test_schema) ... ok
 test_warning (test_engine.QualityTests.test_warning) ... ok
+test_legacy (test_storage.LocalStorageTests.test_legacy) ... ok
+test_restart (test_storage.LocalStorageTests.test_restart) ... ok
+test_rollback (test_storage.LocalStorageTests.test_rollback) ... ok
+test_scan (test_storage.LocalStorageTests.test_scan) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.718s
+Ran 29 tests in 4.283s
 
 OK
