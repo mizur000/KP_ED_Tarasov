@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insurance DQ — контроль качества данных</title><link rel="stylesheet" href="/ui/style.css"></head><body class="entrance"><main><div class="signin"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M1 8 9 4v24l-8 4zm11-4 8-4v24l-8 4zm11 4 8-4v24l-8 4z"/></svg>Insurance DQ</div><div class="caption">Страховое хранилище</div><h1 id="title">Вход в систему</h1>
+<p id="info">Введите данные своей учётной записи.</p><form id="auth">
+<label>Логин<input name="login" autofocus required minlength="3" maxlength="48" autocomplete="username"></label>
+<label>Пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
+<p id="error" class="error" hidden role="alert"></p>
+<button class="primary" id="submitBtn" disabled>Войти</button></form>
+<button id="toggle" hidden>Создать учётную запись</button>
+</div></main><script src="/ui/login.js"></script></body></html>
