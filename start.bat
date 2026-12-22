@@ -1,4 +1,5 @@
 @echo off
+rem Run from the project folder so relative paths work.
 cd /d "%~dp0"
 where py >nul 2>nul
 if %errorlevel%==0 (
