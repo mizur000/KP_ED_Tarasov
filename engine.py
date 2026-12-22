@@ -54,9 +54,13 @@ def parse_csv(text, table):
     rd = csv.DictReader(io.StringIO(text.lstrip('\ufeff')), strict=True)
     if rd.fieldnames != SCHEMA[table]:
         raise ValueError(f'{table}: ожидаются заголовки {", ".join(SCHEMA[table])}.')
-    rows = list(rd)
-    if any(None in r or None in r.values() for r in rows):
-        raise ValueError(f'{table}: неверное число столбцов.')
+    rows = []
+    for row in rd:
+        if None in row or None in row.values():
+            raise ValueError(f'{table}.csv, строка {rd.line_num}: неверное число столбцов.')
+        if len(rows) >= LIMIT:
+            raise ValueError(f'{table}.csv: превышен лимит в {LIMIT} строк данных.')
+        rows.append(row)
     return rows
 
 
