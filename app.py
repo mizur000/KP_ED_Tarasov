@@ -53,7 +53,14 @@ def get_bundle(c,sid):
 
 def history(c):
     rows=c.execute('SELECT a.id,a.snapshot_id,a.created_at,a.result,s.label FROM audits a JOIN snapshots s ON a.snapshot_id=s.id ORDER BY a.id DESC LIMIT 100')
-    return [dict(id=r['id'],snapshot_id=r['snapshot_id'],created_at=r['created_at'],label=r['label'],**{k:v for k,v in json.loads(r['result']).items() if k in ('score','status','as_of','freshness','critical','affected')}) for r in rows]
+    items = []
+    for row in rows:
+        result = json.loads(row['result'])
+        entry = {key: row[key] for key in ('id', 'snapshot_id', 'created_at', 'label')}
+        entry.update({key: result[key] for key in ('score', 'status', 'as_of', 'freshness', 'critical', 'affected')})
+        entry['issue_count'] = len(result['issues'])
+        items.append(entry)
+    return items
 
 class Handler(BaseHTTPRequestHandler):
     def send_data(self,data,typ='application/json; charset=utf-8',status=200,name=None):
@@ -68,6 +75,8 @@ class Handler(BaseHTTPRequestHandler):
         p=urlparse(self.path); args=parse_qs(p.query)
         try:
             if p.path=='/': return self.send_data((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+            if p.path in ('/fonts/IBMPlexSans_700Bold.ttf', '/fonts/IBMPlexSans_400Regular.ttf', '/fonts/Manrope_700Bold.ttf'):
+                return self.send_data((ROOT / p.path[1:]).read_bytes(), 'font/ttf')
             if p.path=='/api/schema': return self.send_data(SCHEMA)
             with connect() as c:
                 rid=int(args['id'][0]) if 'id' in args else None

@@ -1,21 +1,11 @@
-test_workflow (test_api.ApiTests.test_workflow) ... 127.0.0.1 - - [09/Dec/2026 10:05:51] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/schema HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/audit HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/export?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/report?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "POST /api/demo HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "POST /api/rerun HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/sample?table=clients HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/sample?table=policies HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/sample?table=claims HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/sample?table=ledger HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "POST /api/import HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/history HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/audit?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "POST /api/import HTTP/1.1" 400 -
-127.0.0.1 - - [09/Dec/2026 10:05:51] "GET /api/history HTTP/1.1" 200 -
+test_local_fonts (test_api.ApiTests.test_local_fonts) ... 127.0.0.1 - - [22/Dec/2026 12:38:53] "GET / HTTP/1.1" 200 -
+ok
+test_workflow (test_api.ApiTests.test_workflow) ... 127.0.0.1 - - [22/Dec/2026 12:38:53] "GET / HTTP/1.1" 200 -
 ok
 test_critical_gate (test_engine.QualityTests.test_critical_gate) ... ok
+test_csv_column_error_location (test_engine.QualityTests.test_csv_column_error_location) ... ok
+test_csv_empty_value_with_bom (test_engine.QualityTests.test_csv_empty_value_with_bom) ... ok
+test_csv_row_limit (test_engine.QualityTests.test_csv_row_limit) ... ok
 test_date (test_engine.QualityTests.test_date) ... ok
 test_deterministic (test_engine.QualityTests.test_deterministic) ... ok
 test_dirty_expected (test_engine.QualityTests.test_dirty_expected) ... ok
@@ -30,6 +20,6 @@ test_schema (test_engine.QualityTests.test_schema) ... ok
 test_warning (test_engine.QualityTests.test_warning) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.652s
+Ran 18 tests in 0.718s
 
 OK
