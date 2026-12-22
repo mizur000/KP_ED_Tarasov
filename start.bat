@@ -1,10 +1,10 @@
 @echo off
-rem Run from the project folder so relative paths work.
+setlocal
 cd /d "%~dp0"
 where py >nul 2>nul
-if %errorlevel%==0 (
-  py -3 app.py
+if errorlevel 1 (
+  python launch.py
 ) else (
-  python app.py
+  py -3 launch.py
 )
-pause
+if errorlevel 1 pause
