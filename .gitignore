@@ -1,0 +1,9 @@
+data/
+inbox/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3*
+*.key
+*.dq
+*.enc
