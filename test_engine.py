@@ -26,6 +26,24 @@ class QualityTests(unittest.TestCase):
         with self.assertRaises(ValueError): audit(demo(),freshness=0)
         with self.assertRaises(ValueError): parse_csv('bad,cols\n1,2','clients')
         with self.assertRaises(ValueError): parse_csv('client_id,region,email,updated_at\n1,2,3,4,5','clients')
+    def test_csv_column_error_location(self):
+        for invalid in ('C2,Москва', 'C2,Москва,,2026-12-01,лишнее'):
+            with self.subTest(row=invalid):
+                text = 'client_id,region,email,updated_at\nC1,Москва,,2026-12-01\n' + invalid
+                with self.assertRaisesRegex(ValueError, r'clients\.csv, строка 3'):
+                    parse_csv(text, 'clients')
+
+    def test_csv_row_limit(self):
+        row = 'K1,100\n'
+        text = 'claim_id,approved_payout\n' + row * LIMIT
+        self.assertEqual(len(parse_csv(text, 'ledger')), LIMIT)
+        with self.assertRaisesRegex(ValueError, str(LIMIT)):
+            parse_csv(text + row, 'ledger')
+
+    def test_csv_empty_value_with_bom(self):
+        rows = parse_csv('\ufeffclaim_id,approved_payout\nK1,\n', 'ledger')
+        self.assertEqual(rows, [{'claim_id': 'K1', 'approved_payout': ''}])
+
     def test_export(self):
         b=demo(False); b['clients'][0]['client_id']='=1+1'; b['clients'][0]['email']=''; r=audit(b); self.assertIn("'=1+1",export_issues(r))
     def test_deterministic(self):
